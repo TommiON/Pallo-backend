@@ -51,6 +51,7 @@ const tick = async () => {
             try {
                 await startNewSeason(currentTime.season);
             } catch (error: unknown) {
+                tickInProgress = false;
                 if (error instanceof NotEnoughClubsForSeasonStartError) {
                     console.log('Kausi ei voi alkaa, ei tarpeeksi joukkueita.');
                     return;
