@@ -3,6 +3,8 @@ import { getRandomElement } from "../../../domainCore/domainUtils";
 
 // randomly adjusts the intensity
 class DummyIntensityFilter extends MatchResolverFilter {
+    protected readonly filterId = 'dummyIntensity';
+    
     protected process(input: MatchResolverFilterResult): MatchResolverFilterResult {
         const newIntensity = getRandomElement(['increased', 'superincreased', 'decreased', 'superdecreased', 'unchanged§']);
 

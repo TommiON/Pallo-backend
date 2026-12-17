@@ -5,6 +5,8 @@ import { getALegalMinuteForEvent } from "../utils/matchResolverUtils";
 
 // creates random dummy events (just goals for now)
 class DummyEventFilter extends MatchResolverFilter {
+    protected readonly filterId = 'dummyEvent';
+    
     protected process(input: MatchResolverFilterResult): MatchResolverFilterResult {
         const matchEvents: MatchEvent[] = [...input.matchEvents];
 

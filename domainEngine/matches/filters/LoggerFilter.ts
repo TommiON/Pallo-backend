@@ -2,6 +2,8 @@ import { MatchResolverFilter, MatchResolverFilterResult, } from "../MatchResolve
 
 // just logs the current match state; input flows through unchanged
 class LoggerFilter extends MatchResolverFilter {
+    protected readonly filterId = 'logger';
+    
     protected process(input: MatchResolverFilterResult): MatchResolverFilterResult {
         console.log(`MINUUTILLA ${input.currentMatchNature.startMinute} ALKANUT ja ${input.currentMatchNature.endMinute} PÄÄTTYNYT PELIVAIHE:`);
         console.log('Possession:', input.currentMatchNature.homePossession);

@@ -3,6 +3,8 @@ import { getRandomNumberInRange, getRandomElement } from "../../../domainCore/do
 
 // randomly adjusts midfield possession
 class DummyPossessionFilter extends MatchResolverFilter {
+    protected readonly filterId = 'dummyPossession';
+    
     protected process(input: MatchResolverFilterResult): MatchResolverFilterResult {
         const change = getRandomElement(['homeDominance', 'awayDominance', 'noChange']);
 

@@ -13,6 +13,7 @@ export type MatchResolverFilterResult = {
 }
 
 export abstract class MatchResolverFilter {
+    protected abstract readonly filterId: string;
     protected nextFilter: MatchResolverFilter | null = null;
 
     public setNext(filter: MatchResolverFilter): MatchResolverFilter {
