@@ -22,7 +22,7 @@ export const LEAGUE_PROMOTED_FROM_TOP = 1;
 
 // tätä tarvitaan jos tehdään admin-endpoint API:iin
 export const TIME_USE_SCHEDULER = true;
-export const TIME_SPEEDUP_FACTOR = 9000; // 60 = one real minute is one hour in game time; 1 = real time
+export const TIME_SPEEDUP_FACTOR = 60; // 60 = one real minute is one hour in game time; 1 = real time
 
 // schedule of WeeklyEvents
 export const WEEKLY_YOUTH_ACADEMY_DRAW_DEADLINE: WeeklyDeadline = { day: 0, hour: 21 };
