@@ -7,9 +7,8 @@ that can not be captured by individial events). The most important of the variou
 
 MatchEvents are grouped into families and subtypes, defined by the MatchEventTypeMap. 
 
-Additional properties are the initiating side of the event (home or away),
-references to offensive and defensive players involved, and minute. Furthermore, a MatchEvent may result in a subsequent MatchEvent, which is linked through the
-followedBy property.
+Additional properties are the initiating side of the event (home or away), references to offensive and defensive players involved, and minute. Furthermore, 
+a MatchEvent may result in a subsequent MatchEvent, which is linked through the followedBy property.
 */
 
 // FilterOrigin: pitäisikö olla lisäkenttä johon filtteri voi tallentaa tietoa? Auttaisi informatiivisen otteluraportin rakentamisessa.
@@ -40,28 +39,26 @@ export type MatchEventInitiator = 'home' | 'away';
 export interface MatchEventData<TFamily extends MatchEventFamily = MatchEventFamily> {
     id?: number;
     match: Match;
-
     family: TFamily;
     subtype: MatchEventSubType<TFamily>;
-    
     minute: number;
     initiator: MatchEventInitiator | null;
     // pitäisikö olla hyökkäävä ja puolustava osapuoli erikseen?
     player: Player;
     followedBy: MatchEvent | null;
+    mutatingFilters: string[];
 }
 
 export default class MatchEvent<TFamily extends MatchEventFamily = MatchEventFamily> implements MatchEventData<TFamily> {
     id?: number;
     match: Match;
     family: TFamily;
-
     subtype: MatchEventSubType<TFamily>;
-    
     initiator: MatchEventInitiator | null;
     minute: number;
     player: Player;
     followedBy: MatchEvent | null;
+    mutatingFilters: string[];
 
     constructor(family: TFamily, subtype: MatchEventSubType<TFamily>, minute: number, initiator?: MatchEventInitiator, player?: Player, match?: Match) {
         this.family = family;
@@ -71,5 +68,10 @@ export default class MatchEvent<TFamily extends MatchEventFamily = MatchEventFam
         this.player = player!;
         this.match = match!;
         this.followedBy = null;
+        this.mutatingFilters = [];
+    }
+
+    logMutatingFilter(filterId: string) {
+        this.mutatingFilters.push(filterId);
     }
 }
