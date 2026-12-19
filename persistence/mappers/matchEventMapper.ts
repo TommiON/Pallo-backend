@@ -9,7 +9,6 @@ export const fromMatchEventEntity = (entity: MatchEventEntityData): MatchEvent =
         entity.minute,
         entity.initiator as MatchEventInitiator
     );
-
     
     event.id = entity.id;
     
@@ -20,7 +19,7 @@ export const fromMatchEventEntity = (entity: MatchEventEntityData): MatchEvent =
     if (entity.mutatingFilters) {
         event.mutatingFilters = entity.mutatingFilters.split(";");
     }
-    
+
     return event;
 };
 
