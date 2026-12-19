@@ -11,18 +11,25 @@ class DummyEventFilter extends MatchResolverFilter {
         const matchEvents: MatchEvent[] = [...input.matchEvents];
 
         for (let i = 0; i < 3; i++) {
-            const goalScored = getRandomElement([true, false], [20,80]);
+            const goalScored = getRandomElement([true, false], [5,95]);
         
             if (goalScored) {
                 const homeOrAway = getRandomElement(['home', 'away']);
-                matchEvents.push(new MatchEvent(
+
+                const newEvent = new MatchEvent(
                     'shot',
                     'goal',
                     getALegalMinuteForEvent({
                         ...input,
                         matchEvents,
                     }),
-                    homeOrAway)
+                    homeOrAway
+                );
+
+                newEvent.logMutatingFilter(this.filterId);
+
+                matchEvents.push(
+                    newEvent
                 );
             }
         }

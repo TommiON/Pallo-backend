@@ -9,10 +9,18 @@ export const fromMatchEventEntity = (entity: MatchEventEntityData): MatchEvent =
         entity.minute,
         entity.initiator as MatchEventInitiator
     );
+
+    
     event.id = entity.id;
+    
     if (entity.matchId !== undefined) {
         event.match = { id: entity.matchId } as Match;
     }
+
+    if (entity.mutatingFilters) {
+        event.mutatingFilters = entity.mutatingFilters.split(";");
+    }
+    
     return event;
 };
 
@@ -23,6 +31,7 @@ export const toMatchEventEntityData = (event: MatchEvent): MatchEventEntityData 
         family: event.family,
         subtype: event.subtype,
         initiator: event.initiator ? event.initiator : "",
-        minute: event.minute
+        minute: event.minute,
+        mutatingFilters: event.mutatingFilters.join(";")
     };
 };
