@@ -85,4 +85,22 @@ describe("matchNatureMapper", () => {
 
         expect(() => toMatchNatureEntityData(matchNature)).toThrow("MatchNature.match.id is required for persistence");
     });
+
+    it("round-trips filter history in order, including repeated filters", () => {
+        const matchNature = MatchNature.createInitial(createMatch(), 0);
+        matchNature.logMutatingFilter("intensity");
+        matchNature.logMutatingFilter("possession");
+        matchNature.logMutatingFilter("intensity");
+
+        const entity = toMatchNatureEntityData(matchNature);
+        expect(entity.mutatingFilters).toBe("intensity;possession;intensity");
+        expect(fromMatchNatureEntity(entity).mutatingFilters).toEqual(["intensity", "possession", "intensity"]);
+    });
+
+    it.each([null, "", undefined])("restores empty filter history from %p", (mutatingFilters) => {
+        const entity = toMatchNatureEntityData(MatchNature.createInitial(createMatch(), 0));
+        expect(entity.mutatingFilters).toBe("");
+
+        expect(fromMatchNatureEntity({ ...entity, mutatingFilters }).mutatingFilters).toEqual([]);
+    });
 });

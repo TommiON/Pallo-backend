@@ -130,6 +130,20 @@ describe.each([10, 15, 20])("MatchNature with MATCH_GRANULARITY_MINUTES=%i", (ma
             expectShareToEqual(matchNature.homePossession.get("midfield"), 0.6);
             expectShareToEqual(nextMatchNature.homePossession.get("midfield"), 0.68);
         });
+
+        it("keeps an ordered filter history for each phase independently", () => {
+            const { MatchNature, matchNature } = loadMatchNature(matchGranularityMinutes, 0);
+            expect(matchNature.mutatingFilters).toEqual([]);
+
+            matchNature.logMutatingFilter("intensity");
+            matchNature.logMutatingFilter("possession");
+            matchNature.logMutatingFilter("intensity");
+            const nextMatchNature = MatchNature.createFromPrevious(matchNature);
+            nextMatchNature.logMutatingFilter("next-phase");
+
+            expect(matchNature.mutatingFilters).toEqual(["intensity", "possession", "intensity"]);
+            expect(nextMatchNature.mutatingFilters).toEqual(["next-phase"]);
+        });
     });
 
     describe("intensityUp", () => {
