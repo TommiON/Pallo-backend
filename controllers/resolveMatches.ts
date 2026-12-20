@@ -42,8 +42,6 @@ export const resolveMatches = async (season: number, week: number) => {
         const { homeStanding, awayStanding }: UpdatedStandings = await updateStandingsAfterMatch(match);
         await saveStanding(homeStanding);
         await saveStanding(awayStanding);
-
-        console.log(`Resolvoitiin matsi ${match.id}`);
     }
 
     
