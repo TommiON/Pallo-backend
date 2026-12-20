@@ -9,6 +9,7 @@ export interface MatchEventEntityData {
     subtype: string;
     initiator: string;
     minute: number;
+    mutatingFilters: string;
     match?: any;
 }
 
@@ -31,6 +32,10 @@ export const MatchEventEntity = new EntitySchema<MatchEventEntityData>({
         },
         minute: {
             type: "int"
+        },
+        mutatingFilters: {
+            type: "varchar",
+            nullable: true
         }
     },
     relations: {

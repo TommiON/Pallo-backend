@@ -9,6 +9,7 @@ export interface MatchNatureEntityData {
     endMinute: number;
     balance: string; // JSON stringified Map<PitchArea, number>
     homePossession: string; // JSON stringified Map<PitchArea, number>
+    mutatingFilters?: string | null;
 }
 
 export const MatchNatureEntity = new EntitySchema<MatchNatureEntityData>({
@@ -30,6 +31,10 @@ export const MatchNatureEntity = new EntitySchema<MatchNatureEntityData>({
         },
         homePossession: {
             type: String,
+        },
+        mutatingFilters: {
+            type: "varchar",
+            nullable: true,
         },
     },
     relations: {

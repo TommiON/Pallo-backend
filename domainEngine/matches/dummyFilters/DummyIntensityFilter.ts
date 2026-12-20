@@ -7,6 +7,7 @@ class DummyIntensityFilter extends MatchResolverFilter {
     
     protected process(input: MatchResolverFilterResult): MatchResolverFilterResult {
         const newIntensity = getRandomElement(['increased', 'superincreased', 'decreased', 'superdecreased', 'unchanged§']);
+        const previousEndMinute = input.currentMatchNature.endMinute;
 
         if (newIntensity === 'increased') {
             input.currentMatchNature.intensityUp();
@@ -18,6 +19,10 @@ class DummyIntensityFilter extends MatchResolverFilter {
         } else if (newIntensity === 'superdecreased') {
             input.currentMatchNature.intensityDown();
             input.currentMatchNature.intensityDown();
+        }
+
+        if (input.currentMatchNature.endMinute !== previousEndMinute) {
+            input.currentMatchNature.logMutatingFilter(this.filterId);
         }
 
         return input;

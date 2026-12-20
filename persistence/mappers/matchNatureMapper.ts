@@ -20,6 +20,7 @@ export const fromMatchNatureEntity = (entity: MatchNatureEntityData): MatchNatur
         endMinute: entity.endMinute,
         balance: deserializePitchAreaMap(entity.balance),
         homePossession: deserializePitchAreaMap(entity.homePossession),
+        mutatingFilters: entity.mutatingFilters ? entity.mutatingFilters.split(";") : [],
     });
 };
 
@@ -37,5 +38,6 @@ export const toMatchNatureEntityData = (matchNature: MatchNature): MatchNatureEn
         endMinute: matchNature.endMinute,
         balance: serializePitchAreaMap(matchNature.balance),
         homePossession: serializePitchAreaMap(matchNature.homePossession),
+        mutatingFilters: matchNature.mutatingFilters.join(";"),
     };
 };

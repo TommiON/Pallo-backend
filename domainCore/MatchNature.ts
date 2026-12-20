@@ -38,12 +38,14 @@ export interface MatchNatureData {
     endMinute: number;
     balance: ReadonlyMap<PitchArea, number>;
     homePossession: ReadonlyMap<PitchArea, number>;
+    mutatingFilters: string[];
 }
 
 export default class MatchNature implements MatchNatureData {
     id?: number;
     match: Match;
     readonly startMinute: number;
+    mutatingFilters: string[] = [];
     private _endMinute: number;
     private readonly _balance: Map<PitchArea, number>;
     private readonly _homePossession: Map<PitchArea, number>;
@@ -83,8 +85,13 @@ export default class MatchNature implements MatchNatureData {
         restoredMatchNature._endMinute = data.endMinute;
         restoredMatchNature.copyMapValues(data.balance, restoredMatchNature._balance);
         restoredMatchNature.copyMapValues(data.homePossession, restoredMatchNature._homePossession);
+        restoredMatchNature.mutatingFilters = [...data.mutatingFilters];
 
         return restoredMatchNature;
+    }
+
+    logMutatingFilter(filterId: string): void {
+        this.mutatingFilters.push(filterId);
     }
 
     private constructor(match: Match, startMinute: number) {
