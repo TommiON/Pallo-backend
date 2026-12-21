@@ -6,7 +6,13 @@ const createMatch = () => {
 		default: typeof import("../../../domainCore/Match").default;
 	};
 
-	return new Match(new Club("Home Test Club"), new Club("Away Test Club"), 1);
+	const homeClub = new Club("Home Test Club");
+	homeClub.id = 1;
+	const awayClub = new Club("Away Test Club");
+	awayClub.id = 2;
+	const match = new Match(homeClub, awayClub, 1);
+	match.id = 123;
+	return match;
 };
 
 const loadResolveMatchWithDummyMode = (dummyMode: boolean, options?: {
@@ -17,6 +23,16 @@ const loadResolveMatchWithDummyMode = (dummyMode: boolean, options?: {
 	jest.doMock("../../../domainCore/domainProperties", () => ({
 		...jest.requireActual("../../../domainCore/domainProperties"),
 		GAME_DUMMY_MODE: dummyMode
+	}));
+
+	jest.doMock("../../../dataAccess/tacticsService", () => ({
+		findTacticsForMatch: jest.fn(async (matchId: number, side: "home" | "away") => {
+			const { default: Tactics } = require("../../../domainCore/Tactics") as typeof import("../../../domainCore/Tactics");
+			return new Tactics(matchId, side);
+		}),
+	}));
+	jest.doMock("../../../dataAccess/playerService", () => ({
+		findPlayersByIds: jest.fn().mockResolvedValue({ ownPlayers: [], othersPlayers: [] }),
 	}));
 
 	if (options?.matchNatureFactory) {
@@ -37,9 +53,7 @@ const loadResolveMatchWithDummyMode = (dummyMode: boolean, options?: {
 		getRandomElement: getRandomElementMock,
 	}));
 
-	const { resolveMatch } = require("../MatchResolver") as {
-		resolveMatch: (match: unknown) => { phases: any[]; events: any[] };
-	};
+	const { resolveMatch } = require("../MatchResolver") as typeof import("../MatchResolver");
 
 	return { resolveMatch, getRandomNumberInRangeMock, getRandomElementMock };
 };
@@ -58,15 +72,17 @@ describe("MatchResolver.resolveMatch", () => {
 		jest.dontMock("../../../domainCore/domainProperties");
 		jest.dontMock("../../../domainCore/domainUtils");
 		jest.dontMock("../../../domainCore/MatchNature");
+		jest.dontMock("../../../dataAccess/tacticsService");
+		jest.dontMock("../../../dataAccess/playerService");
 	});
 
-	it("throws when a resolved phase does not advance time", () => {
+	it("throws when a resolved phase does not advance time", async () => {
 		const { resolveMatch } = loadResolveMatchWithDummyMode(false, {
 			matchNatureFactory: (_match, minute) => ({ endMinute: minute })
 		});
 		const match = createMatch();
 
-		expect(() => resolveMatch(match)).toThrow("Match resolver phase did not advance time");
+		await expect(resolveMatch(match)).rejects.toThrow("Match resolver phase did not advance time");
 	});
 });
 

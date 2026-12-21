@@ -5,6 +5,9 @@ import MatchNature from "../../domainCore/MatchNature";
 import { MatchResolverFilter, MatchResolverFilterResult } from "./MatchResolverFilter";
 import { GAME_DUMMY_MODE } from "../../domainCore/domainProperties";
 import { dummyFilterChain } from "./FilterChainFactory";
+import { findTacticsForMatch } from "../../dataAccess/tacticsService";
+import { CachedPlayerInfo } from "./CachedPlayerInfo";
+import { findPlayersByIds } from "../../dataAccess/playerService";
 
 type MatchResolutionResult = {
     phases: MatchNature[];
@@ -14,17 +17,19 @@ type MatchResolutionResult = {
 const FULL_TIME_MINUTE = 90;
 const TIME_COMPARISON_EPSILON = 1e-9;
 
-export const resolveMatch = (match: Match): MatchResolutionResult => {
+export const resolveMatch = async (match: Match): Promise<MatchResolutionResult> => {
+    const { homeTactics, awayTactics } = await getTactics(match);
+    const homePlayers = await getAndCachePlayers(homeTactics, match.homeClub.id!);
+    const awayPlayers = await getAndCachePlayers(awayTactics, match.awayClub.id!);
+
     if (GAME_DUMMY_MODE) {
-        return playDummy(match, new Tactics(match.id ?? 0, "home"), new Tactics(match.id ?? 0, "away"));
+        return playDummy(match, homeTactics, awayTactics);
     } else {
-        return play(match, new Tactics(match.id ?? 0, "home"), new Tactics(match.id ?? 0, "away"));
+        return play(match, homeTactics, awayTactics);
     }
 }
 
-// kannasta luetut Tacticsit muuttuvat resolverin työmuistiksi (vaihdot, loukkaantumiset jne) jota ei kirjoiteta takaisin kantaan?
 const play = (match: Match, homeTactics: Tactics, awayTactics: Tactics): MatchResolutionResult => {
-    // haettaisiinko taktiikat vasta täällä?
     let minute = 0;
     let currentPhaseInMatch = MatchNature.createInitial(match, minute);
 
@@ -64,7 +69,9 @@ const playDummy = (match: Match, homeTactics: Tactics, awayTactics: Tactics): Ma
     while (minute < (FULL_TIME_MINUTE - TIME_COMPARISON_EPSILON)) {
         const matchState: MatchResolverFilterResult = {
             homeTactics,
+            homePlayers: [],
             awayTactics,
+            awayPlayers: [],
             currentMatchNature,
             previousMatchNatures,
             matchEvents,
@@ -87,6 +94,48 @@ const playDummy = (match: Match, homeTactics: Tactics, awayTactics: Tactics): Ma
         events: matchEvents
     }
 }
+
+const getTactics = async(match: Match): Promise<{ homeTactics: Tactics, awayTactics: Tactics }> => {
+    if (!match.id) throw new Error("MatchResolver: yritetään hakea taktiikoita ottelulle jolla ei ole id:tä");
+
+    let homeTactics = await findTacticsForMatch(match.id, "home");
+    let awayTactics = await findTacticsForMatch(match.id, "away");
+
+    // Alla oleva väliaikainen viritelmä kun Tactics ei vielä implementoitu loppuun; lopullisessa heitetään virhe
+
+    if (!homeTactics) {
+        homeTactics = new Tactics(match.id ?? 0, "home");
+        // throw new Error("Home tactics not found for match " + match.id);
+    }
+
+    if (!awayTactics) {
+        awayTactics = new Tactics(match.id ?? 0, "away");
+        // throw new Error("Away tactics not found for match " + match.id);
+    }
+
+    return { homeTactics, awayTactics };
+};
+
+const getAndCachePlayers = async(tactics: Tactics, clubId: number): Promise<{ cachedPlayerInfos: CachedPlayerInfo[] }> => {
+    const cachedPlayerInfos: CachedPlayerInfo[] = [];
+
+    // Väliaikainen viritelmä, koska Tactics ei vielä valmis, lineupissa null-playereitä
+    const nullPlayers = tactics.lineup.filter(lineupItem => !lineupItem.player);
+    if (nullPlayers.length > 0) {
+        return { cachedPlayerInfos };
+    }
+    // Väliaikainen viritelmä päättyy
+
+    const playerIds = tactics.lineup.map(lineupItem => lineupItem.player?.id!);
+    // myöhemmin tähän concatataan myös vaihtopelaajat kun implementoitu se puoli
+    const players = await findPlayersByIds(playerIds, clubId);
+    
+    players.ownPlayers.forEach(player => {
+        cachedPlayerInfos.push(new CachedPlayerInfo(player));
+    });
+
+    return { cachedPlayerInfos };
+};
 
 
 // Development utilities, used by "test" at /dev/MatchResolver.dev.test.ts 

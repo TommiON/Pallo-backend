@@ -20,7 +20,7 @@ export const resolveMatches = async (season: number, week: number) => {
         match.started = true;
 
         // get MatchNatures and MatchEvents from the resolver
-        const { phases, events } = resolveMatch(match);
+        const { phases, events } = await resolveMatch(match);
 
         // attach MatchEvents to the just-finished Match and persist them
         match.events = events;
