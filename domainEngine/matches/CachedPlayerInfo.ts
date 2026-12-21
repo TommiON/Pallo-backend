@@ -1,6 +1,6 @@
 import Player, { Footedness } from "../../domainCore/Player";
 
-/* Cached Player characteristics, used during Match resolving cycle */
+/* Cached Player characteristics, used during Match resolving cycle. Contains only data relevant for match resolution. */
 
 export class CachedPlayerInfo {
     id: number; 
