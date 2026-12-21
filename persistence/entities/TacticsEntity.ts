@@ -8,6 +8,8 @@ export interface TacticsEntityData {
     formation: string;
     masterTactic: string;
     locked?: boolean;
+    adequate?: boolean;
+    complete?: boolean;
     lineupSlots?: any;
 }
 
@@ -31,6 +33,14 @@ export const TacticsEntity = new EntitySchema<TacticsEntityData>({
             type: "varchar"
         },
         locked: {
+            type: "boolean",
+            default: false
+        },
+        adequate: {
+            type: "boolean",
+            default: false
+        },
+        complete: {
             type: "boolean",
             default: false
         }

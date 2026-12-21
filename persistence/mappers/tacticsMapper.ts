@@ -24,6 +24,8 @@ export const fromTacticsEntity = (entity: TacticsEntityData): Tactics => {
         formation: entity.formation as Formation,
         masterTactic: entity.masterTactic as MasterTactic,
         locked: entity.locked ?? false,
+        adequate: entity.adequate ?? false,
+        complete: entity.complete ?? false,
         lineup: mapLineupSlotsFromEntity(entity.lineupSlots as TacticsLineupSlotEntityData[] | undefined),
     });
 };
@@ -36,6 +38,8 @@ export const toTacticsEntityData = (tactics: Tactics): TacticsEntityData => {
         formation: tactics.formation,
         masterTactic: tactics.masterTactic,
         locked: tactics.locked,
+        adequate: tactics.adequate,
+        complete: tactics.complete,
         lineupSlots: tactics.lineup.map((slot, index): TacticsLineupSlotEntityData => ({
             tacticsId: tactics.id ?? 0,
             slotIndex: index,

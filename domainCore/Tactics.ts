@@ -26,6 +26,8 @@ export interface TacticsData {
     lineup: Lineup;
     masterTactic: MasterTactic;
     locked?: boolean;
+    adequate?: boolean;
+    complete?: boolean;
 }
 
 const groupings: Record<Formation, Position[]> = {
@@ -69,6 +71,8 @@ export default class Tactics {
     public lineup: LineupSlot[];
     public masterTactic: MasterTactic;
     public locked: boolean;
+    public adequate: boolean;
+    public complete: boolean;
 
     constructor(matchId: number, side: MatchSide, formation: Formation = '4-4-2', masterTactic: MasterTactic = 'Balanced') {
         this.matchId = matchId;
@@ -76,6 +80,8 @@ export default class Tactics {
         this.formation = formation;
         this.masterTactic = masterTactic;
         this.locked = false;
+        this.adequate = false;
+        this.complete = false;
         this.lineup = createEmptyLineup(this.formation);
     }
 
@@ -85,6 +91,8 @@ export default class Tactics {
         const tactics = new Tactics(data.matchId ?? 0, data.side ?? 'home', data.formation, data.masterTactic);
         tactics.id = data.id;
         tactics.locked = data.locked ?? false;
+        tactics.adequate = data.adequate ?? false;
+        tactics.complete = data.complete ?? false;
         tactics.lineup = data.lineup.map((slot) => ({
             position: slot.position,
             player: slot.player,
