@@ -86,15 +86,17 @@ MatchEvent (`/domainCore/MatchEvent.ts`) is a concrete thing happening in a Matc
 MatchResolver runs a filter chain in its main loop. By default, this happens every `MATCH_GRANULARITY_MINUTES` game minutes, but changes in **MatchNature**s intensity may change this.
 
 Filters are derived from the abstract class `MatchResolverFilter`. They receive input of type `MatchResolverFilterResult`, process it, and pass it on. It contains:
-- The home team's **Tactics** object.
+- Home team's **Tactics** object.
+- Home team's player data.
 - Visiting team's **Tactics** object.
+- Visiting team's player data.
 - Current, potentially mutating **MatchNature**.
-- List of **MatchNature**s generated so far.
+- List of previous **MatchNature**s.
 - List of **MatchEvent**s generated so far.
 
-Once the main loop stops, **MatchNature**s and **MatchEvent**s are persisted and become the official report on how the contest went.
+Filter chain is configured at `/domainEngine/matches/FilterChainFactory.ts`. (Tähän jonkinlainen yleiskuvaus filttereistä kun alkaa hahmottua)
 
-Filter chain is configured at `/domainEngine/matches/FilterChainFactory.ts`. 
+Once the main loop stops, **MatchNature**s and **MatchEvent**s are persisted and become the official report on how the contest went.
 
 - Hahmottele millainen chain voisi olla.
     - NatureFiltterit, vähän ja kokonaisvaltaisia
