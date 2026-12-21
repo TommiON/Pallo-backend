@@ -11,7 +11,9 @@ import { MatchResolverFilterResult } from "../MatchResolverFilter";
 
 const createInput = (matchEvents: MatchEvent[] = []): MatchResolverFilterResult => ({
     homeTactics: new Tactics(1, "home"),
+    homePlayers: [],
     awayTactics: new Tactics(1, "away"),
+    awayPlayers: [],
     currentMatchNature: MatchNature.createInitial(new Match(new Club("Home"), new Club("Away"), 1), 0),
     previousMatchNatures: [],
     matchEvents,

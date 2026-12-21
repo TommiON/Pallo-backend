@@ -1,12 +1,15 @@
 import MatchNature from "../../domainCore/MatchNature";
 import MatchEvent from "../../domainCore/MatchEvent";
+import { CachedPlayerInfo } from "./CachedPlayerInfo";
 import Tactics from "../../domainCore/Tactics";
 
 // Abstract base class for all match resolver filters
 
 export type MatchResolverFilterResult = {
     homeTactics: Tactics;
+    homePlayers: CachedPlayerInfo[];
     awayTactics: Tactics;
+    awayPlayers: CachedPlayerInfo[];
     currentMatchNature: MatchNature;
     previousMatchNatures: ReadonlyArray<MatchNature>;
     matchEvents: ReadonlyArray<MatchEvent>;
