@@ -23,13 +23,13 @@ export const resolveMatch = async (match: Match): Promise<MatchResolutionResult>
     const awayPlayers = await getAndCachePlayers(awayTactics, match.awayClub.id!);
 
     if (GAME_DUMMY_MODE) {
-        return playDummy(match, homeTactics, awayTactics);
+        return playDummy(match, homeTactics, awayTactics, homePlayers, awayPlayers);
     } else {
-        return play(match, homeTactics, awayTactics);
+        return play(match, homeTactics, awayTactics, homePlayers, awayPlayers);
     }
 }
 
-const play = (match: Match, homeTactics: Tactics, awayTactics: Tactics): MatchResolutionResult => {
+const play = (match: Match, homeTactics: Tactics, awayTactics: Tactics, homePlayers: CachedPlayerInfo[], awayPlayers: CachedPlayerInfo[]): MatchResolutionResult => {
     let minute = 0;
     let currentPhaseInMatch = MatchNature.createInitial(match, minute);
 
@@ -58,7 +58,7 @@ const play = (match: Match, homeTactics: Tactics, awayTactics: Tactics): MatchRe
     };
 }
 
-const playDummy = (match: Match, homeTactics: Tactics, awayTactics: Tactics): MatchResolutionResult => {
+const playDummy = (match: Match, homeTactics: Tactics, awayTactics: Tactics, homePlayers: CachedPlayerInfo[], awayPlayers: CachedPlayerInfo[]): MatchResolutionResult => {
     let minute = 0;
     const previousMatchNatures: MatchNature[] = [];
     let matchEvents: MatchEvent[] = [];
@@ -69,9 +69,9 @@ const playDummy = (match: Match, homeTactics: Tactics, awayTactics: Tactics): Ma
     while (minute < (FULL_TIME_MINUTE - TIME_COMPARISON_EPSILON)) {
         const matchState: MatchResolverFilterResult = {
             homeTactics,
-            homePlayers: [],
+            homePlayers,
             awayTactics,
-            awayPlayers: [],
+            awayPlayers,
             currentMatchNature,
             previousMatchNatures,
             matchEvents,
@@ -116,13 +116,13 @@ const getTactics = async(match: Match): Promise<{ homeTactics: Tactics, awayTact
     return { homeTactics, awayTactics };
 };
 
-const getAndCachePlayers = async(tactics: Tactics, clubId: number): Promise<{ cachedPlayerInfos: CachedPlayerInfo[] }> => {
+const getAndCachePlayers = async(tactics: Tactics, clubId: number): Promise<CachedPlayerInfo[]> => {
     const cachedPlayerInfos: CachedPlayerInfo[] = [];
 
     // Väliaikainen viritelmä, koska Tactics ei vielä valmis, lineupissa null-playereitä
     const nullPlayers = tactics.lineup.filter(lineupItem => !lineupItem.player);
     if (nullPlayers.length > 0) {
-        return { cachedPlayerInfos };
+        return cachedPlayerInfos;
     }
     // Väliaikainen viritelmä päättyy
 
@@ -134,7 +134,7 @@ const getAndCachePlayers = async(tactics: Tactics, clubId: number): Promise<{ ca
         cachedPlayerInfos.push(new CachedPlayerInfo(player));
     });
 
-    return { cachedPlayerInfos };
+    return cachedPlayerInfos;
 };
 
 
