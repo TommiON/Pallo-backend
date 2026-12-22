@@ -23,5 +23,10 @@ export type ValidationError =
     
     // authorization
     'UNAUTHORIZED'                  |
-    'URL_PARAMETER_MALFORMATTED';
+    'URL_PARAMETER_MALFORMATTED'    |
+    
+    // tactics submission
+    'FORMATION_INVALID'             |
+    'MATCH_ALREADY_PLAYED'          |
+    'MASTER_TACTIC_INVALID';
     
