@@ -11,6 +11,7 @@ import loginRouter from "./api/login/loginRoutes";
 import timeRouter from "./api/time/timeRoutes";
 import leagueRouter from "./api/league/leagueRoutes";
 import matchRouter from "./api/match/matchRoutes";
+import tacticsRouter from "./api/tactics/tacticsRoutes";
 
 import { configureAuthService } from "./dataAccess/authService";
 import { configureClubService } from "./dataAccess/clubService";
@@ -48,6 +49,7 @@ app.use(clubRouter);
 app.use(timeRouter);
 app.use(leagueRouter);
 app.use(matchRouter);
+app.use(tacticsRouter);
 
 const start = async () => {
     try {
