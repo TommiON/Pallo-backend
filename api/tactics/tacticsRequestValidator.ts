@@ -8,7 +8,7 @@ import { SubmitTacticsRequest } from "./TacticsRequestResponseTypes";
 import { ValidationError } from "../ValidationError";
 import { sendErrorResponse } from "../ApiResponse";
 import { findMatchById } from "../../dataAccess/matchService";
-
+import { isFormation, isMasterTactic } from "../../domainCore/Tactics";
 
 export const submitTacticsRequestValidator: RequestHandler<any, any, SubmitTacticsRequest> = async (req, res, next) => {
     const errors: ValidationError[] = [];
@@ -27,6 +27,13 @@ export const submitTacticsRequestValidator: RequestHandler<any, any, SubmitTacti
         errors.push('UNAUTHORIZED');
     } else if (targetMatch.finished) {
         errors.push('MATCH_ALREADY_PLAYED');
+    }
+
+    if (req.body.formation && !isFormation(req.body.formation)) {
+        errors.push('FORMATION_INVALID');
+    }
+    if (req.body.masterTactic && !isMasterTactic(req.body.masterTactic)) {
+        errors.push('MASTER_TACTIC_INVALID');
     }
 
     if (errors.length > 0) {

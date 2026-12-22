@@ -8,7 +8,12 @@ TACTICS: manages and contraints how the team is set up for a Match.
 
 export type Position = 'goalkeeper' | 'fullback_left' | 'fullback_right' | 'center_back' | 'wingback_left' | 'wingback_right' | 'midfielder_left' | 'midfielder_right' | 'midfielder_center' | 'forward_center' | 'forward_left' | 'forward_right';
 
-export type Formation = '4-4-2' | '4-3-3' | '3-5-2' | '5-3-2' | '4-2-3-1' | '3-4-3' | '4-5-1';
+export const FORMATIONS = ['4-4-2', '4-3-3', '3-5-2', '5-3-2', '4-2-3-1', '3-4-3', '4-5-1'] as const;
+export type Formation = typeof FORMATIONS[number];
+// validation functionality for external use
+export const isFormation = (value: unknown): value is Formation =>
+    typeof value === "string" && FORMATIONS.some(formation => formation === value);
+
 export type MatchSide = 'home' | 'away';
 
 export type LineupSlot = {
@@ -17,18 +22,6 @@ export type LineupSlot = {
 };
 
 export type Lineup = ReadonlyArray<LineupSlot>;
-
-export interface TacticsData {
-    id?: number;
-    matchId?: number;
-    side?: MatchSide;
-    formation: Formation;
-    lineup: Lineup;
-    masterTactic: MasterTactic;
-    locked?: boolean;
-    adequate?: boolean;
-    complete?: boolean;
-}
 
 const groupings: Record<Formation, Position[]> = {
     '4-4-2': ['goalkeeper', 'fullback_left', 'fullback_right', 'center_back', 'center_back', 'midfielder_left', 'midfielder_right', 'midfielder_center', 'midfielder_center', 'forward_center', 'forward_center'],
@@ -40,7 +33,11 @@ const groupings: Record<Formation, Position[]> = {
     '4-5-1': ['goalkeeper', 'fullback_left', 'fullback_right', 'center_back', 'center_back', 'midfielder_left', 'midfielder_right', 'midfielder_center', 'midfielder_center', 'midfielder_center', 'forward_center']
 }
 
-export type MasterTactic = 'Press_and_possess' | 'Direct' | 'Turtle_and_counter' | 'Balanced';
+export const MASTER_TACTICS = ['Press_and_possess', 'Direct', 'Turtle_and_counter', 'Balanced'] as const;
+export type MasterTactic = typeof MASTER_TACTICS[number];
+// validation functionality for external use
+export const isMasterTactic = (value: unknown): value is MasterTactic =>
+    typeof value === "string" && MASTER_TACTICS.some(masterTactic => masterTactic === value);
 
 const createEmptyLineup = (formation: Formation): LineupSlot[] => {
     return groupings[formation].map((position) => ({
@@ -63,7 +60,19 @@ const validateLineupPositions = (formation: Formation, lineup: ReadonlyArray<Lin
     });
 };
 
-export default class Tactics {
+export interface TacticsData {
+    id?: number;
+    matchId?: number;
+    side?: MatchSide;
+    formation: Formation;
+    lineup: Lineup;
+    masterTactic: MasterTactic;
+    locked?: boolean;
+    adequate?: boolean;
+    complete?: boolean;
+}
+
+export default class Tactics implements TacticsData {
     public id?: number;
     public matchId: number;
     public side: MatchSide;
