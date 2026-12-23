@@ -7,11 +7,11 @@ export const getPlayersByIdsRequestValidator: RequestHandler<any, any, PlayersBy
     const errors: ValidationError[] = [];
 
     if (!req.body.ids) {
-        errors.push('MISSING_PARAMETERS');
+        errors.push({ error: 'MISSING_PARAMETERS', message: '' });
     } else if (!Array.isArray(req.body.ids)) {
-        errors.push('MALFORMATTED_PARAMETERS');
+        errors.push({ error: 'MALFORMATTED_PARAMETERS', message: '' });
     } else if (!req.body.ids.every((id: any) => typeof id === 'number')) {
-        errors.push('NON_NUMERIC_IDS');
+        errors.push({ error: 'NON_NUMERIC_IDS', message: '' });
     }
 
     if (errors.length > 0) {

@@ -9,9 +9,9 @@ export const getMatchReportByIdValidator: RequestHandler<MatchReportByIdRequest>
     const id = Number.parseInt(req.params.id);
 
     if (isNaN(id)) {
-        errors.push('NON_NUMERIC_IDS');
+        errors.push({ error: 'NON_NUMERIC_IDS', message: '' });
     } else if (!id) {
-        errors.push('MISSING_PARAMETERS');
+        errors.push({ error: 'MISSING_PARAMETERS', message: '' });
     }
 
     if (errors.length > 0) {

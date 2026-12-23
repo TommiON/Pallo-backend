@@ -1,4 +1,9 @@
-export type ValidationError =
+export type ValidationError = {
+    error: ValidationErrorCode;
+    message?: string;
+}
+
+type ValidationErrorCode =
     // general
     'NOT_FOUND'                     |
     'MISSING_PARAMETERS'            |

@@ -37,7 +37,7 @@ matchRouter.get(`${baseUrl}/:id`,
 
         res.json(sendSuccessResponse(responsePayload));
     } catch (error) {
-        res.json(sendErrorResponse(['INTERNAL_SERVER_ERROR']));
+        res.json(sendErrorResponse([{ error: 'INTERNAL_SERVER_ERROR', message: '' }]));
     }
 });
 

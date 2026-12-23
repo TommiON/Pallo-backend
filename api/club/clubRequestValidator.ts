@@ -8,22 +8,22 @@ export const createClubRequestValidator: RequestHandler<any, any, CreateClubRequ
     const errors: ValidationError[] = [];
 
     if (!req.body.name || !req.body.password || !req.body.passwordConfirmation) {
-        errors.push('MISSING_PARAMETERS');
+        errors.push({ error: 'MISSING_PARAMETERS', message: '' });
     } else if (typeof req.body.name !== 'string' || typeof req.body.password !== 'string' || typeof req.body.passwordConfirmation !== 'string') {
-        errors.push('MALFORMATTED_PARAMETERS');
+        errors.push({ error: 'MALFORMATTED_PARAMETERS', message: '' });
     }
     
     const nameTaken: boolean = await clubExistsForName(req.body.name);
     if (nameTaken) {
-        errors.push('CLUBNAME_ALREADY_TAKEN');
+        errors.push({ error: 'CLUBNAME_ALREADY_TAKEN', message: '' });
     } else if (req.body.name.length < 6) {
-        errors.push('CLUBNAME_INSUFFICIENT');
+        errors.push({ error: 'CLUBNAME_INSUFFICIENT', message: '' });
     }
     
     if (req.body.password.length < 6) {
-        errors.push('PASSWORD_INSUFFICIENT');
+        errors.push({ error: 'PASSWORD_INSUFFICIENT', message: '' });
     } else if (req.body.password !== req.body.passwordConfirmation) {
-        errors.push('PASSWORDS_DO_NOT_MATCH');
+        errors.push({ error: 'PASSWORDS_DO_NOT_MATCH', message: '' });
     }
 
     if (errors.length > 0) {
@@ -37,9 +37,9 @@ export const getClubByIdRequestValidator: RequestHandler<any, any, ClubByIdReque
     const errors: ValidationError[] = [];
     
     if (!req.body.id) {
-        errors.push('MISSING_PARAMETERS');
+        errors.push({ error: 'MISSING_PARAMETERS', message: '' });
     } else if (typeof req.body.id !== 'number') {
-        errors.push('MALFORMATTED_PARAMETERS');
+        errors.push({ error: 'MALFORMATTED_PARAMETERS', message: '' });
     }
 
     if (errors.length > 0) {

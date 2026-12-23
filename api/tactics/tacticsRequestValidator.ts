@@ -14,26 +14,26 @@ export const submitTacticsRequestValidator: RequestHandler<any, any, SubmitTacti
     const errors: ValidationError[] = [];
     
     if (!req.body.matchId) {
-        errors.push('MISSING_PARAMETERS');
+        errors.push({ error: 'MISSING_PARAMETERS', message: '' });
     } else if (typeof req.body.matchId !== 'number') {
-        errors.push('NON_NUMERIC_IDS');
+        errors.push({ error: 'NON_NUMERIC_IDS', message: '' });
     }
 
     const targetMatch = await findMatchById(req.body.matchId);
 
     if (!targetMatch) {
-        errors.push('NOT_FOUND');
+        errors.push({ error: 'NOT_FOUND', message: '' });
     } else if (targetMatch.homeClub.id !== res.locals.authenticatedUser.clubId && targetMatch.awayClub.id !== res.locals.authenticatedUser.clubId) {
-        errors.push('UNAUTHORIZED');
+        errors.push({ error: 'UNAUTHORIZED', message: '' });
     } else if (targetMatch.finished) {
-        errors.push('MATCH_ALREADY_PLAYED');
+        errors.push({ error: 'MATCH_ALREADY_PLAYED', message: '' });
     }
 
     if (req.body.formation && !isFormation(req.body.formation)) {
-        errors.push('FORMATION_INVALID');
+        errors.push({ error: 'FORMATION_INVALID', message: '' });
     }
     if (req.body.masterTactic && !isMasterTactic(req.body.masterTactic)) {
-        errors.push('MASTER_TACTIC_INVALID');
+        errors.push({ error: 'MASTER_TACTIC_INVALID', message: '' });
     }
 
     if (errors.length > 0) {

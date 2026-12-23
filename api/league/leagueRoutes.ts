@@ -26,7 +26,7 @@ leagueRouter.post(`${baseUrl}/query`,
                 const response: LeaguePayload[] = leagues.map(mapLeagueToPayload);
                 res.json(sendSuccessResponse(response));
             } catch (error) {
-                res.json(sendErrorResponse(['INTERNAL_SERVER_ERROR']));
+                res.json(sendErrorResponse([{ error: 'INTERNAL_SERVER_ERROR', message: '' }]));
             }
         } else {
             try {
@@ -34,7 +34,7 @@ leagueRouter.post(`${baseUrl}/query`,
                 const response: LeaguePayload[] = league ? [mapLeagueToPayload(league)] : [];
                 res.json(sendSuccessResponse(response));
             } catch (error) {
-                res.json(sendErrorResponse(['INTERNAL_SERVER_ERROR']));
+                res.json(sendErrorResponse([{ error: 'INTERNAL_SERVER_ERROR', message: '' }]));
             }
         }
     }

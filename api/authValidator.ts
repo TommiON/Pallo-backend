@@ -13,9 +13,9 @@ export const authValidator: RequestHandler<{}, any, any, any> = (req, res, next)
     const authenticationHeader = req.get('authorization');
 
     if (!authenticationHeader) {
-        errors.push('TOKEN_MISSING');
+        errors.push({ error: 'TOKEN_MISSING', message: '' });
     } else if (typeof authenticationHeader !== 'string' || !authenticationHeader.toLowerCase().startsWith('bearer')) {
-        errors.push('TOKEN_MALFORMATTED');
+        errors.push({ error: 'TOKEN_MALFORMATTED', message: '' });
     } else {
         const token = authenticationHeader.split(' ')[1];
         const secret = environment.tokenSecret as string;
@@ -34,7 +34,7 @@ export const authValidator: RequestHandler<{}, any, any, any> = (req, res, next)
             next();
 
         } catch (error) {
-            errors.push('TOKEN_DOES_NOT_MATCH');
+            errors.push({ error: 'TOKEN_DOES_NOT_MATCH', message: '' });
         }
     }
 

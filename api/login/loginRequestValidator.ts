@@ -8,16 +8,16 @@ export const loginRequestValidator: RequestHandler<any, any, LoginRequest> = asy
     const errors: ValidationError[] = [];
 
     if (!req.body.clubName || !req.body.password) {
-        errors.push('MISSING_PARAMETERS');
+        errors.push({ error: 'MISSING_PARAMETERS', message: '' });
     } else if (typeof req.body.clubName !== 'string' || typeof req.body.password !== 'string') {
-        errors.push('MALFORMATTED_PARAMETERS');
+        errors.push({ error: 'MALFORMATTED_PARAMETERS', message: '' });
     } else {
         const authenticationResult = await authenticateLogin(req.body.clubName, req.body.password);
 
         if (!authenticationResult.usernameFound) {
-            errors.push('CLUBNAME_NOT_FOUND');
+            errors.push({ error: 'CLUBNAME_NOT_FOUND', message: '' });
         } else if (!authenticationResult.passwordMatches) {
-            errors.push('PASSWORD_DOES_NOT_MATCH');
+            errors.push({ error: 'PASSWORD_DOES_NOT_MATCH', message: '' });
         } else {
             // success: send clubId further down then chain for token generation
             res.locals.authenticatedClubId = authenticationResult.authenticatedClubId;
