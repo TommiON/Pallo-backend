@@ -10,7 +10,7 @@ export const getLeaguesBySeasonRequestValidator: RequestHandler<any, any, League
             errors.push({ error: 'MISSING_PARAMETERS', message: '' });
     } else if ((req.body.divisionLevel == null && req.body.serialNumberOnDivisionLevel != null) 
         || (req.body.divisionLevel != null && req.body.serialNumberOnDivisionLevel == null)) {
-            errors.push({ error: 'MISSING_PARAMETERS', message: '' });
+            errors.push({ error: 'MISSING_PARAMETERS', message: 'Need both divisionLevel and serialNumberOnDivisionLevel' });
     } else if (typeof req.body.season !== 'number' || (req.body.divisionLevel != null && typeof req.body.divisionLevel !== 'number') ||
         (req.body.serialNumberOnDivisionLevel != null && typeof req.body.serialNumberOnDivisionLevel !== 'number')) {
             errors.push({ error: 'MALFORMATTED_PARAMETERS', message: '' });

@@ -17,11 +17,11 @@ export const createClubRequestValidator: RequestHandler<any, any, CreateClubRequ
     if (nameTaken) {
         errors.push({ error: 'CLUBNAME_ALREADY_TAKEN', message: '' });
     } else if (req.body.name.length < 6) {
-        errors.push({ error: 'CLUBNAME_INSUFFICIENT', message: '' });
+        errors.push({ error: 'CLUBNAME_INSUFFICIENT', message: 'Has only ' + req.body.name.length + ' characters' });
     }
     
     if (req.body.password.length < 6) {
-        errors.push({ error: 'PASSWORD_INSUFFICIENT', message: '' });
+        errors.push({ error: 'PASSWORD_INSUFFICIENT', message: 'Has only ' + req.body.password.length + ' characters' });
     } else if (req.body.password !== req.body.passwordConfirmation) {
         errors.push({ error: 'PASSWORDS_DO_NOT_MATCH', message: '' });
     }
