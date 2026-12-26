@@ -32,24 +32,24 @@ describe("tacticsMapper", () => {
         expect(entity.lineupSlots?.[7]).toMatchObject({
             tacticsId: 44,
             slotIndex: 7,
-            position: "wingback_left",
+            position: "midfielder_center",
             playerId: 107,
         });
     });
 
     it("restores tactics and sorts lineup slots by slot index", () => {
         const lineupSlots: TacticsLineupSlotEntityData[] = [
-            { tacticsId: 12, slotIndex: 2, position: "center_back", playerId: 202 },
+            { tacticsId: 12, slotIndex: 2, position: "center_back_center", playerId: 202 },
             { tacticsId: 12, slotIndex: 0, position: "goalkeeper", playerId: 200 },
-            { tacticsId: 12, slotIndex: 1, position: "center_back", playerId: null },
-            { tacticsId: 12, slotIndex: 3, position: "center_back", playerId: 203 },
+            { tacticsId: 12, slotIndex: 1, position: "center_back_left", playerId: null },
+            { tacticsId: 12, slotIndex: 3, position: "center_back_right", playerId: 203 },
             { tacticsId: 12, slotIndex: 4, position: "midfielder_left", playerId: 204 },
             { tacticsId: 12, slotIndex: 5, position: "midfielder_right", playerId: 205 },
-            { tacticsId: 12, slotIndex: 6, position: "midfielder_center", playerId: 206 },
-            { tacticsId: 12, slotIndex: 7, position: "wingback_left", playerId: 207 },
-            { tacticsId: 12, slotIndex: 8, position: "wingback_right", playerId: 208 },
-            { tacticsId: 12, slotIndex: 9, position: "forward_center", playerId: 209 },
-            { tacticsId: 12, slotIndex: 10, position: "forward_center", playerId: 210 },
+            { tacticsId: 12, slotIndex: 6, position: "midfielder_center_left", playerId: 206 },
+            { tacticsId: 12, slotIndex: 7, position: "midfielder_center", playerId: 207 },
+            { tacticsId: 12, slotIndex: 8, position: "midfielder_center_right", playerId: 208 },
+            { tacticsId: 12, slotIndex: 9, position: "forward_left", playerId: 209 },
+            { tacticsId: 12, slotIndex: 10, position: "forward_right", playerId: 210 },
         ];
 
         const entity: TacticsEntityData = {
@@ -67,10 +67,13 @@ describe("tacticsMapper", () => {
         expect(tactics.lineup).toHaveLength(11);
         expect(tactics.lineup[0].position).toBe("goalkeeper");
         expect(tactics.lineup[0].player?.id).toBe(200);
-        expect(tactics.lineup[1].position).toBe("center_back");
+        expect(tactics.lineup[1].position).toBe("center_back_left");
         expect(tactics.lineup[1].player).toBeNull();
-        expect(tactics.lineup[7].position).toBe("wingback_left");
-        expect(tactics.lineup[8].position).toBe("wingback_right");
+        expect(tactics.lineup[2].position).toBe("center_back_center");
+        expect(tactics.lineup[3].position).toBe("center_back_right");
+        expect(tactics.lineup[6].position).toBe("midfielder_center_left");
+        expect(tactics.lineup[7].position).toBe("midfielder_center");
+        expect(tactics.lineup[8].position).toBe("midfielder_center_right");
         expect(tactics.lineup[10].player?.id).toBe(210);
     });
 });
