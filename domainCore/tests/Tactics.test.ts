@@ -154,6 +154,7 @@ describe("Tactics lineup", () => {
 
         expect(tactics.matchId).toBe(42);
         expect(tactics.side).toBe("home");
+        expect(tactics.version).toBe(0);
         expect(tactics.locked).toBe(false);
 
         tactics.lock();

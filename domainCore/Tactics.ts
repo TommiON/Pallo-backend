@@ -89,6 +89,7 @@ export interface TacticsData {
     id?: number;
     matchId?: number;
     side?: MatchSide;
+    version: number;
     formation: Formation;
     lineup: Lineup;
     masterTactic: MasterTactic;
@@ -101,6 +102,7 @@ export default class Tactics implements TacticsData {
     public id?: number;
     public matchId: number;
     public side: MatchSide;
+    public version: number;
     public formation: Formation;
     public lineup: LineupSlot[];
     public masterTactic: MasterTactic;
@@ -111,6 +113,7 @@ export default class Tactics implements TacticsData {
     constructor(matchId: number, side: MatchSide, formation: Formation = '4-4-2', masterTactic: MasterTactic = 'Balanced') {
         this.matchId = matchId;
         this.side = side;
+        this.version = 0;
         this.formation = formation;
         this.masterTactic = masterTactic;
         this.locked = false;
@@ -124,6 +127,7 @@ export default class Tactics implements TacticsData {
 
         const tactics = new Tactics(data.matchId ?? 0, data.side ?? 'home', data.formation, data.masterTactic);
         tactics.id = data.id;
+        tactics.version = data.version;
         tactics.locked = data.locked ?? false;
         tactics.adequate = data.adequate ?? false;
         tactics.complete = data.complete ?? false;

@@ -5,6 +5,7 @@ export interface TacticsEntityData {
     id?: number;
     matchId?: number;
     side?: string;
+    version: number;
     formation: string;
     masterTactic: string;
     locked?: boolean;
@@ -23,6 +24,10 @@ export const TacticsEntity = new EntitySchema<TacticsEntityData>({
         },
         side: {
             type: "varchar"
+        },
+        version: {
+            type: "int",
+            default: 0
         },
         formation: {
             name: "formation",

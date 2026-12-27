@@ -8,6 +8,7 @@ describe("tacticsMapper", () => {
     it("serializes lineup slots in order with player ids", () => {
         const tactics = new Tactics(44, "home", "3-5-2", "Direct");
         tactics.id = 44;
+        tactics.version = 7;
 
         const players = Array.from({ length: 11 }, (_, index) => {
             const player = new Player();
@@ -20,6 +21,7 @@ describe("tacticsMapper", () => {
         const entity = toTacticsEntityData(tactics);
 
         expect(entity.id).toBe(44);
+        expect(entity.version).toBe(7);
         expect(entity.formation).toBe("3-5-2");
         expect(entity.masterTactic).toBe("Direct");
         expect(entity.lineupSlots).toHaveLength(11);
@@ -54,6 +56,7 @@ describe("tacticsMapper", () => {
 
         const entity: TacticsEntityData = {
             id: 12,
+            version: 5,
             formation: "3-5-2",
             masterTactic: "Balanced",
             lineupSlots,
@@ -62,6 +65,7 @@ describe("tacticsMapper", () => {
         const tactics = fromTacticsEntity(entity);
 
         expect(tactics.id).toBe(12);
+        expect(tactics.version).toBe(5);
         expect(tactics.formation).toBe("3-5-2");
         expect(tactics.masterTactic).toBe("Balanced");
         expect(tactics.lineup).toHaveLength(11);
