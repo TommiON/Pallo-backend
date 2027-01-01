@@ -1,18 +1,36 @@
 import Tactics from "../../domainCore/Tactics";
+import { findMatchById } from "../../dataAccess/matchService";
+import { DomainEngineError } from "../DomainEngineError";
 
-// Tekeekö tämä ylipäätään jotain niin merkittävää että tarvitaan DomainEngine?
-//      - valitaan enumeista (MasterTactic jne)
-//      - lätkitään pelaajia lineupin mukaiseen muotoon
-// - tuleeko controllerilta tänne draft, joko tulevan matsin edellinen versio tai ekalla rundilla viime matsin lopullinen, jolloin täällä
-// ei tarvitse tietää matsista mitään
-// - sen sijaan pitänee hakea ajantasainen pelaajatieto nimenomaan tänne?
-// eli mikä itse asiassa tulee olemaan tämän scope? lähinnä kai Tactics-olion alustamisen orkestrointi ja validointi?
-// lisähuomio; pitäisi olla interaktiivinen prosessi, jota voi säätää ennen tallennusta; kuinka toteutetaan?
-//  - pohjimmiltaan contraintit oltava frontissa
-//  - mutta logiikka backista, miten?
+/*
+Tactics voi olla valmis tai osavaiheeessa, TacticsBuilder hallinnoi tätä.
+- adequate: riittää
+- complete: ei lisättävää
 
-export const configureTactics = (fromDraft: Tactics): Tactics => {
+- sisään tulee uusi ehdotus, täällä haetaan kannasta olemassaoleva aiempi taktiikka jos löytyy, ottelu, paleejat -> validointia
+
+*/
+
+export const configureTactics = async (
+    matchId: number, 
+    clubId: number,
+    ): Promise<Tactics> => {
+    // validate
+    await validateMatchStatusAndAuthorization(matchId, clubId);
+
  
-    // placeholding...
-    return fromDraft;
+    // placeholding..
+    return newVersion;
+}
+
+const validateMatchStatusAndAuthorization = async (matchId: number, clubId: number) => {
+    const match = await findMatchById(matchId);
+
+    if (!match) {
+        throw new DomainEngineError(DomainEngineError.MATCH_NOT_FOUND);
+    } else if (match.homeClub.id !== clubId && match.awayClub.id !== clubId) {
+        throw new DomainEngineError(DomainEngineError.MATCH_UNAUTHORIZED);
+    } else if (match.finished) {
+        throw new DomainEngineError(DomainEngineError.MATCH_ALREADY_PLAYED);
+    }
 }
