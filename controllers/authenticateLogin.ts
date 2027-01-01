@@ -1,5 +1,5 @@
 import jsonwebtoken from 'jsonwebtoken';
-import { passwordMatches } from './controllerUtils';
+import { passwordMatches } from './utils/passwordUtils';
 import { findClubForAuthentication } from '../dataAccess/authService';
 
 import environment from '../environment';

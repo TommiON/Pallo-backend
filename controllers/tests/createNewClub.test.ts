@@ -1,5 +1,5 @@
 import { createNewUserClub } from "../../domainEngine/clubs/ClubCreator";
-import { hashPassword } from "../controllerUtils";
+import { hashPassword } from "../utils/passwordUtils";
 import { persistNewClub } from "../../dataAccess/clubService";
 import { createNewClub } from "../createNewClub";
 
@@ -7,7 +7,7 @@ jest.mock("../../domainEngine/clubs/ClubCreator", () => ({
     createNewUserClub: jest.fn()
 }));
 
-jest.mock("../controllerUtils", () => ({
+jest.mock("../utils/passwordUtils", () => ({
     hashPassword: jest.fn()
 }));
 
