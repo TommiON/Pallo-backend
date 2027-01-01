@@ -52,8 +52,8 @@ describe("Match tactics lifecycle", () => {
         };
 
         const match = new Match(new Club("Home Test Club"), new Club("Away Test Club"), 1);
-        const homeTactics = new Tactics(1, "home", "4-4-2");
-        const awayTactics = new Tactics(1, "away", "4-3-3");
+        const homeTactics = new Tactics(1, "4-4-2");
+        const awayTactics = new Tactics(1, "4-3-3");
 
         match.setTactics("home", homeTactics);
         match.setTactics("away", awayTactics);
@@ -63,7 +63,7 @@ describe("Match tactics lifecycle", () => {
 
         match.started = true;
 
-        expect(() => match.setTactics("home", new Tactics(1, "home", "3-5-2"))).toThrow(
+        expect(() => match.setTactics("home", new Tactics(1, "3-5-2"))).toThrow(
             "Cannot change tactics after match has started."
         );
     });

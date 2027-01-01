@@ -12,16 +12,16 @@ const createMatch = () => new Match(
 describe("MatchResolver dev harness", () => {
     it("dummy: runs playDummy and prints the generated events", () => {
         const match = createMatch();
-        const homeTactics = new Tactics(1, "home");
-        const awayTactics = new Tactics(1, "away");
+        const homeTactics = new Tactics(1);
+        const awayTactics = new Tactics(1);
 
         const events = matchResolverDev.playDummy(match, homeTactics, awayTactics);
     });
 
     it("full: runs play and prints the generated events", () => {
         const match = createMatch();
-        const homeTactics = new Tactics(1, "home");
-        const awayTactics = new Tactics(1, "away");
+        const homeTactics = new Tactics(1);
+        const awayTactics = new Tactics(1);
 
         const events = matchResolverDev.play(match, homeTactics, awayTactics);
     });

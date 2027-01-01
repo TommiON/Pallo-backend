@@ -21,9 +21,9 @@ const createMatch = () => new Match(
 );
 
 const createInput = (startMinute: number, matchEvents: MatchEvent[] = []): MatchResolverFilterResult => ({
-    homeTactics: new Tactics(1, "home"),
+    homeTactics: new Tactics(1),
     homePlayers: [],
-    awayTactics: new Tactics(1, "away"),
+    awayTactics: new Tactics(1),
     awayPlayers: [],
     currentMatchNature: MatchNature.createInitial(createMatch(), startMinute),
     previousMatchNatures: [],

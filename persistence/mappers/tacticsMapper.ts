@@ -1,4 +1,5 @@
 import Player from "../../domainCore/Player";
+import { MatchSide } from "../../domainCore/Match";
 import Tactics, { Formation, LineupSlot, MasterTactic, Position } from "../../domainCore/Tactics";
 import { TacticsEntityData } from "../entities/TacticsEntity";
 import { TacticsLineupSlotEntityData } from "../entities/TacticsLineupSlotEntity";
@@ -20,7 +21,6 @@ export const fromTacticsEntity = (entity: TacticsEntityData): Tactics => {
     return Tactics.restoreFromPersistence({
         id: entity.id,
         matchId: entity.matchId ?? 0,
-        side: (entity.side as any) ?? "home",
         version: entity.version,
         formation: entity.formation as Formation,
         masterTactic: entity.masterTactic as MasterTactic,
@@ -31,11 +31,11 @@ export const fromTacticsEntity = (entity: TacticsEntityData): Tactics => {
     });
 };
 
-export const toTacticsEntityData = (tactics: Tactics): TacticsEntityData => {
+export const toTacticsEntityData = (tactics: Tactics, side: MatchSide): TacticsEntityData => {
     return {
         id: tactics.id,
         matchId: tactics.matchId,
-        side: tactics.side,
+        side,
         version: tactics.version,
         formation: tactics.formation,
         masterTactic: tactics.masterTactic,

@@ -2,9 +2,11 @@ import Club from "./Club";
 import League from "./League";
 import MatchEvent from "./MatchEvent";
 import MatchNature from "./MatchNature";
-import Tactics, { MatchSide } from "./Tactics";
+import Tactics from "./Tactics";
 
 /* MATCH: a contest between two Clubs. */
+
+export type MatchSide = 'home' | 'away';
 
 export type MatchResult = {
         id?: number;
@@ -65,10 +67,6 @@ export default class Match implements MatchData {
     public setTactics(side: MatchSide, tactics: Tactics): void {
         if (this.started || this.finished) {
             throw new Error("Cannot change tactics after match has started.");
-        }
-
-        if (tactics.side !== side) {
-            throw new Error(`Tactics side mismatch: expected ${side}, got ${tactics.side}.`);
         }
 
         if (side === "home") {

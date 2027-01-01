@@ -10,9 +10,9 @@ import DummyPossessionFilter from "../dummyFilters/DummyPossessionFilter";
 import { MatchResolverFilterResult } from "../MatchResolverFilter";
 
 const createInput = (matchEvents: MatchEvent[] = []): MatchResolverFilterResult => ({
-    homeTactics: new Tactics(1, "home"),
+    homeTactics: new Tactics(1),
     homePlayers: [],
-    awayTactics: new Tactics(1, "away"),
+    awayTactics: new Tactics(1),
     awayPlayers: [],
     currentMatchNature: MatchNature.createInitial(new Match(new Club("Home"), new Club("Away"), 1), 0),
     previousMatchNatures: [],

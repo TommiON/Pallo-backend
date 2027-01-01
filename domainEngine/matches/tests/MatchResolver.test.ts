@@ -26,9 +26,9 @@ const loadResolveMatchWithDummyMode = (dummyMode: boolean, options?: {
 	}));
 
 	jest.doMock("../../../dataAccess/tacticsService", () => ({
-		findTacticsForMatch: jest.fn(async (matchId: number, side: "home" | "away") => {
+		findTacticsForMatch: jest.fn(async (matchId: number) => {
 			const { default: Tactics } = require("../../../domainCore/Tactics") as typeof import("../../../domainCore/Tactics");
-			return new Tactics(matchId, side);
+			return new Tactics(matchId);
 		}),
 	}));
 	jest.doMock("../../../dataAccess/playerService", () => ({

@@ -9,14 +9,14 @@ const createPlayer = (id: number): Player => {
 
 describe("Tactics lineup", () => {
     it.each(FORMATIONS)("creates 11 unique slots for formation %s", (formation) => {
-        const tactics = new Tactics(1, "home", formation);
+        const tactics = new Tactics(1, formation);
 
         expect(tactics.lineup).toHaveLength(11);
         expect(new Set(tactics.lineup.map(slot => slot.position)).size).toBe(11);
     });
 
     it("creates an empty lineup matching the formation slots", () => {
-        const tactics = new Tactics(1, "home", "3-5-2");
+        const tactics = new Tactics(1, "3-5-2");
 
         expect(tactics.lineup).toHaveLength(11);
         expect(tactics.lineup[0]).toEqual({ position: "goalkeeper", player: null });
@@ -30,7 +30,7 @@ describe("Tactics lineup", () => {
     });
 
     it("maps players onto unique formation positions in order", () => {
-        const tactics = new Tactics(1, "home", "3-5-2");
+        const tactics = new Tactics(1, "3-5-2");
         const players = Array.from({ length: 11 }, () => new Player());
 
         tactics.setLineup(players);
@@ -47,7 +47,7 @@ describe("Tactics lineup", () => {
     });
 
     it("supports partial assignment, replacement, and clearing by position", () => {
-        const tactics = new Tactics(1, "home");
+        const tactics = new Tactics(1);
         const originalPlayer = createPlayer(1);
         const replacementPlayer = createPlayer(2);
 
@@ -63,7 +63,7 @@ describe("Tactics lineup", () => {
     });
 
     it("moves an assigned player to an empty position", () => {
-        const tactics = new Tactics(1, "home");
+        const tactics = new Tactics(1);
         const player = new Player();
 
         tactics.setPlayerAtPosition("goalkeeper", player);
@@ -75,7 +75,7 @@ describe("Tactics lineup", () => {
     });
 
     it("matches players by id when moving into an occupied position", () => {
-        const tactics = new Tactics(1, "home");
+        const tactics = new Tactics(1);
         const player = createPlayer(1);
         const samePlayer = createPlayer(1);
         const otherPlayer = createPlayer(2);
@@ -93,7 +93,7 @@ describe("Tactics lineup", () => {
     });
 
     it("does not remove an assigned player when the target position is invalid", () => {
-        const tactics = new Tactics(1, "home", "4-4-2");
+        const tactics = new Tactics(1, "4-4-2");
         const player = createPlayer(1);
         tactics.setPlayerAtPosition("goalkeeper", player);
 
@@ -104,7 +104,7 @@ describe("Tactics lineup", () => {
     });
 
     it("rejects positions that are not in the current formation", () => {
-        const tactics = new Tactics(1, "home", "4-4-2");
+        const tactics = new Tactics(1, "4-4-2");
 
         expect(() => tactics.setPlayerAtPosition("forward_center", createPlayer(1))).toThrow(
             "Position forward_center is not part of formation 4-4-2."
@@ -113,7 +113,7 @@ describe("Tactics lineup", () => {
     });
 
     it("changes formation while keeping assignments for positions shared by both formations", () => {
-        const tactics = new Tactics(1, "home", "3-5-2");
+        const tactics = new Tactics(1, "3-5-2");
         const goalkeeper = createPlayer(1);
         const leftForward = createPlayer(2);
         const centralMidfielder = createPlayer(3);
@@ -134,7 +134,7 @@ describe("Tactics lineup", () => {
     });
 
     it("rejects changing the formation and players after tactics are locked", () => {
-        const tactics = new Tactics(1, "home");
+        const tactics = new Tactics(1);
         tactics.lock();
 
         expect(() => tactics.setFormation("4-3-3")).toThrow("Cannot update a locked tactics set.");
@@ -142,7 +142,7 @@ describe("Tactics lineup", () => {
     });
 
     it("rejects a lineup with the wrong number of players", () => {
-        const tactics = new Tactics(1, "home");
+        const tactics = new Tactics(1);
 
         expect(() => tactics.setLineup(Array.from({ length: 10 }, () => new Player()))).toThrow(
             "Expected 11 players for formation 4-4-2, got 10"
@@ -150,10 +150,9 @@ describe("Tactics lineup", () => {
     });
 
     it("tracks match ownership and lock state for match-scoped tactics", () => {
-        const tactics = new Tactics(42, "home", "3-5-2", "Direct");
+        const tactics = new Tactics(42, "3-5-2", "Direct");
 
         expect(tactics.matchId).toBe(42);
-        expect(tactics.side).toBe("home");
         expect(tactics.version).toBe(0);
         expect(tactics.locked).toBe(false);
 

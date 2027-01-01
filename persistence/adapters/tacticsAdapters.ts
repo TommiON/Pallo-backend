@@ -1,17 +1,17 @@
 import { EntityManager, Repository } from "typeorm";
 
 import appDataSource from "../datasource/datasource";
-import Tactics, { MatchSide } from "../../domainCore/Tactics";
-import { TacticsStorePort, TacticsTransactionPort } from "../../dataAccess/ports/tacticsPorts";
+import Tactics from "../../domainCore/Tactics";
+import { MatchSide } from "../../domainCore/Match";
+import { MatchTactics, TacticsStorePort, TacticsTransactionPort } from "../../dataAccess/ports/tacticsPorts";
 import { TacticsEntity, TacticsEntityData } from "../entities/TacticsEntity";
 import { fromTacticsEntity, toTacticsEntityData } from "../mappers/tacticsMapper";
 import { tacticsRepository } from "../repositories/repositories";
 
 const createTacticsStoreFromRepository = (repository: Repository<TacticsEntityData>): TacticsStorePort => ({
     saveForMatch: async (matchId: number, side: MatchSide, tactics: Tactics): Promise<Tactics> => {
-        const mergedTactics = { ...tactics, matchId, side } as Tactics;
-        const entityData = toTacticsEntityData(mergedTactics);
-        const savedEntity = await repository.save(entityData as any);
+        const entityData = { ...toTacticsEntityData(tactics, side), matchId };
+        const savedEntity = await repository.save(entityData);
         return fromTacticsEntity(savedEntity);
     },
 
@@ -33,13 +33,23 @@ const createTacticsStoreFromRepository = (repository: Repository<TacticsEntityDa
         return entity ? fromTacticsEntity(entity) : null;
     },
 
-    findByMatchId: async (matchId: number): Promise<Tactics[]> => {
+    findByMatchId: async (matchId: number): Promise<MatchTactics> => {
         const entities = await repository.find({
             where: { matchId },
             relations: { lineupSlots: true }
         });
 
-        return entities.map((entity) => fromTacticsEntity(entity));
+        const tactics: MatchTactics = { homeTactics: null, awayTactics: null };
+        for (const entity of entities) {
+            if (entity.side === "home") {
+                tactics.homeTactics = fromTacticsEntity(entity);
+            } else if (entity.side === "away") {
+                tactics.awayTactics = fromTacticsEntity(entity);
+            } else {
+                throw new Error(`Invalid tactics side for match ${matchId}: ${entity.side}.`);
+            }
+        }
+        return tactics;
     },
 
     lockForMatch: async (matchId: number, side: MatchSide): Promise<void> => {

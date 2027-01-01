@@ -1,5 +1,6 @@
-import Tactics, { MatchSide } from "../domainCore/Tactics";
-import { TacticsStorePort, TacticsTransactionPort } from "./ports/tacticsPorts";
+import Tactics from "../domainCore/Tactics";
+import { MatchSide } from "../domainCore/Match";
+import { MatchTactics, TacticsStorePort, TacticsTransactionPort } from "./ports/tacticsPorts";
 
 /**
  * Saves or updates a tactics set scoped to a specific match and side.
@@ -16,9 +17,9 @@ export const findTacticsForMatch = async (matchId: number, side: MatchSide): Pro
 };
 
 /**
- * Finds all tactics belonging to a match.
+ * Finds tactics belonging to a match, labeled by their match association.
  */
-export const findTacticsForMatchId = async (matchId: number): Promise<Tactics[]> => {
+export const findTacticsForMatchId = async (matchId: number): Promise<MatchTactics> => {
     return getConfiguredTacticsService().findTacticsForMatchId(matchId);
 };
 
@@ -40,10 +41,6 @@ export const createTacticsService = ({ tacticsStore, tacticsTransaction }: Tacti
             throw new Error(`Tactics matchId mismatch: expected ${matchId}, got ${tactics.matchId}.`);
         }
 
-        if (tactics.side !== side) {
-            throw new Error(`Tactics side mismatch: expected ${side}, got ${tactics.side}.`);
-        }
-
         if (tactics.locked) {
             throw new Error("Cannot save locked tactics.");
         }
@@ -57,7 +54,7 @@ export const createTacticsService = ({ tacticsStore, tacticsTransaction }: Tacti
         return tacticsStore.findByMatchIdAndSide(matchId, side);
     },
 
-    findTacticsForMatchId: async (matchId: number): Promise<Tactics[]> => {
+    findTacticsForMatchId: async (matchId: number): Promise<MatchTactics> => {
         return tacticsStore.findByMatchId(matchId);
     },
 

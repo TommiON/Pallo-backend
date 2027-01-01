@@ -104,12 +104,12 @@ const getTactics = async(match: Match): Promise<{ homeTactics: Tactics, awayTact
     // Alla oleva väliaikainen viritelmä kun Tactics ei vielä implementoitu loppuun; lopullisessa heitetään virhe
 
     if (!homeTactics) {
-        homeTactics = new Tactics(match.id ?? 0, "home");
+        homeTactics = new Tactics(match.id ?? 0);
         // throw new Error("Home tactics not found for match " + match.id);
     }
 
     if (!awayTactics) {
-        awayTactics = new Tactics(match.id ?? 0, "away");
+        awayTactics = new Tactics(match.id ?? 0);
         // throw new Error("Away tactics not found for match " + match.id);
     }
 

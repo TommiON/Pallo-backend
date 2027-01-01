@@ -28,8 +28,6 @@ export type Formation = typeof FORMATIONS[number];
 export const isFormation = (value: unknown): value is Formation =>
     typeof value === "string" && FORMATIONS.some(formation => formation === value);
 
-export type MatchSide = 'home' | 'away';
-
 export type LineupSlot = {
     position: Position;
     player: Player | null;
@@ -88,7 +86,6 @@ export const isMasterTactic = (value: unknown): value is MasterTactic =>
 export interface TacticsData {
     id?: number;
     matchId?: number;
-    side?: MatchSide;
     version: number;
     formation: Formation;
     lineup: Lineup;
@@ -101,7 +98,6 @@ export interface TacticsData {
 export default class Tactics implements TacticsData {
     public id?: number;
     public matchId: number;
-    public side: MatchSide;
     public version: number;
     public formation: Formation;
     public lineup: LineupSlot[];
@@ -110,9 +106,8 @@ export default class Tactics implements TacticsData {
     public adequate: boolean;
     public complete: boolean;
 
-    constructor(matchId: number, side: MatchSide, formation: Formation = '4-4-2', masterTactic: MasterTactic = 'Balanced') {
+    constructor(matchId: number, formation: Formation = '4-4-2', masterTactic: MasterTactic = 'Balanced') {
         this.matchId = matchId;
-        this.side = side;
         this.version = 0;
         this.formation = formation;
         this.masterTactic = masterTactic;
@@ -125,7 +120,7 @@ export default class Tactics implements TacticsData {
     public static restoreFromPersistence(data: TacticsData): Tactics {
         validateLineupPositions(data.formation, data.lineup);
 
-        const tactics = new Tactics(data.matchId ?? 0, data.side ?? 'home', data.formation, data.masterTactic);
+        const tactics = new Tactics(data.matchId ?? 0, data.formation, data.masterTactic);
         tactics.id = data.id;
         tactics.version = data.version;
         tactics.locked = data.locked ?? false;

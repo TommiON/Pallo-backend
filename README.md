@@ -105,6 +105,8 @@ Once the main loop stops, **MatchNature**s and **MatchEvent**s are persisted and
 - Tacticsit immutable ja funktionaalinen lähestymistapa: pelaajavaihdot,taktiikkamuutokset ja loukkaantumiset ne jotka voivat erota alku-Tacticsista; näille MatchEvent, ja sitten filtteröivä ja korvaavan palauttava checkForPlayerSubstitution() jne aina kun tarvitaan pelaajaa tai muuta dataa päätöksentekoon?
 
 ### Tactics
+- Home/away is a Match association, not a property of the Tactics domain object. Persistence retains the side and the unique `(matchId, side)` constraint.
+- `findTacticsForMatchId` returns `{ homeTactics, awayTactics }`, with `null` for a missing side.
 - Formation (4-4-2 jne)
 - Lineup: Map<pelipaikka, pelaaja>
 - Individual instruction: Map<pelaaja, instruction>
