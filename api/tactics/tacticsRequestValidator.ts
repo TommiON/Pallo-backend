@@ -17,14 +17,6 @@ export const submitTacticsRequestValidator: RequestHandler<any, any, SubmitTacti
         errors.push({ error: 'NON_NUMERIC_IDS', message: 'matchId' });
     }
 
-    // samoin varmaan nämä
-    if (req.body.formation && !isFormation(req.body.formation)) {
-        errors.push({ error: 'FORMATION_INVALID', message: '' });
-    }
-    if (req.body.masterTactic && !isMasterTactic(req.body.masterTactic)) {
-        errors.push({ error: 'MASTER_TACTIC_INVALID', message: '' });
-    }
-
     if (errors.length > 0) {
         res.status(400).json(sendErrorResponse(errors));
     } else {
