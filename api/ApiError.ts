@@ -43,6 +43,8 @@ const domainErrorResponses = {
     MATCH_ALREADY_PLAYED: { status: 409, message: '' },
     TACTICS_LOCKED: { status: 409, message: '' },
     PLAYER_UNAUTHORIZED: { status: 403, message: '' },
+    FORMATION_INVALID: { status: 400, message: '' },
+    MASTER_TACTIC_INVALID: { status: 400, message: '' },
 } satisfies Record<DomainEngineErrorCode, { status: number; message: string }>;
 
 export const mapDomainEngineError = (error: DomainEngineError): { status: number; errors: ApiError[] } => {

@@ -1,4 +1,4 @@
-import Tactics, { MasterTactic, Formation, Position } from "../../domainCore/Tactics"
+import Tactics, { MasterTactic, Formation, Position, isFormation, isMasterTactic } from "../../domainCore/Tactics"
 import { saveTactics } from "../../dataAccess/tacticsService";
 import { findMatchById } from "../../dataAccess/matchService";
 import { DomainEngineError } from "../DomainEngineError";
@@ -17,28 +17,28 @@ Tactics voi olla valmis tai osavaiheeessa, TacticsBuilder hallinnoi tätä.
 
 export const configureTactics = async (matchId: number,  clubId: number, lineupPicks?: {playerId: number, position: Position}[],
     formation?: Formation,masterTactic?: MasterTactic): Promise<Tactics> => {
-    
+
     const match = await findMatchById(matchId);
-    await validateMatchStatusAndAuthorization(match, clubId);
-    
-    if (lineupPicks) {
-        const playerIds = lineupPicks.map(pick => pick.playerId);
-        await validatePlayers(playerIds, clubId);
-    }
+    await validateRequest(match, clubId, lineupPicks, formation, masterTactic);
+        
+    const homeSide: boolean = match!.homeClub.id === clubId;
 
-    const home: boolean = match!.homeClub.id === clubId;
-
-    const currentVersion: Tactics | null = await getSavedTactics(match!, clubId, home);
+    const currentVersion: Tactics | null = await getSavedTactics(match!, clubId, homeSide);
 
     const newVersion = new Tactics(match!.id!);
 
-    home ? await saveTactics(matchId, 'home', newVersion) : await saveTactics(matchId, 'away', newVersion);
+    homeSide ? await saveTactics(matchId, 'home', newVersion) : await saveTactics(matchId, 'away', newVersion);
  
     // placeholding..
     return newVersion!;
 }
-    
-const validateMatchStatusAndAuthorization = async (match: Match | null, clubId: number) => {
+
+const getSavedTactics = async (match: Match, clubId: number, home: boolean): Promise<Tactics | null> => {
+    const matchTactics = await findTacticsForMatchId(match.id!);
+    return home ? matchTactics.homeTactics : matchTactics.awayTactics;
+}
+
+const validateRequest = async (match: Match | null, clubId: number, lineupPicks?: {playerId: number, position: Position}[], formation?: Formation,masterTactic?: MasterTactic) => {
     if (!match) {
         throw new DomainEngineError(DomainEngineError.MATCH_NOT_FOUND);
     } else if (match.homeClub.id !== clubId && match.awayClub.id !== clubId) {
@@ -46,16 +46,26 @@ const validateMatchStatusAndAuthorization = async (match: Match | null, clubId: 
     } else if (match.finished) {
         throw new DomainEngineError(DomainEngineError.MATCH_ALREADY_PLAYED);
     }
-}
 
-const validatePlayers = async (playerIds: number[], clubId: number) => {
-    const proposedLineupPlayers = (await findPlayersByIds(playerIds, clubId));
-    if (proposedLineupPlayers.othersPlayers.length > 0) {
-        throw new DomainEngineError(DomainEngineError.PLAYER_UNAUTHORIZED);
+    if (lineupPicks) {
+        const playerIds = lineupPicks.map(pick => pick.playerId);
+        const proposedLineupPlayers = await findPlayersByIds(playerIds, clubId);
+        if (proposedLineupPlayers.othersPlayers.length > 0) {
+            throw new DomainEngineError(
+                DomainEngineError.PLAYER_UNAUTHORIZED,
+                proposedLineupPlayers.othersPlayers.map(player => player.id).join(', ')
+            );
+        }
     }
-}
 
-const getSavedTactics = async (match: Match, clubId: number, home: boolean): Promise<Tactics | null> => {
-    const matchTactics = await findTacticsForMatchId(match.id!);
-    return home ? matchTactics.homeTactics : matchTactics.awayTactics;
+    if (formation && !isFormation(formation)) {
+        throw new DomainEngineError(DomainEngineError.FORMATION_INVALID);
+    }
+
+    if (masterTactic && !isMasterTactic(masterTactic)) {
+        throw new DomainEngineError(DomainEngineError.MASTER_TACTIC_INVALID);
+    }
+    
+
+
 }
