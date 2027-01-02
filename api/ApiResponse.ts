@@ -1,9 +1,9 @@
-import { ValidationError } from "./ValidationError";
+import { ApiError } from "./ApiError";
 
 export interface ApiResponse<T> {
     success: boolean;
     data?: T;
-    errors?: ValidationError[];
+    errors?: ApiError[];
 }
 
 export const sendSuccessResponse = <T>(data: T): ApiResponse<T> => {
@@ -13,7 +13,7 @@ export const sendSuccessResponse = <T>(data: T): ApiResponse<T> => {
     };
 }
 
-export const sendErrorResponse = (errorMessages: ValidationError[]): ApiResponse<never> => {
+export const sendErrorResponse = (errorMessages: ApiError[]): ApiResponse<never> => {
     return {
         success: false,
         errors: errorMessages,

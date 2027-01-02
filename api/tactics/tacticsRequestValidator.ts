@@ -1,6 +1,6 @@
 import { RequestHandler } from "express";
 import { SubmitTacticsRequest } from "./TacticsRequestResponseTypes";
-import { ValidationError } from "../ValidationError";
+import { ApiError } from "../ApiError";
 import { sendErrorResponse } from "../ApiResponse";
 import { isFormation, isMasterTactic } from "../../domainCore/Tactics";
 
@@ -9,7 +9,7 @@ import { isFormation, isMasterTactic } from "../../domainCore/Tactics";
 // Voisiko olla että tämä validoi ilmeisen pintatason (parametrit ja niiden tyypit) ja domain-hommat jotenkin muuten?
 
 export const submitTacticsRequestValidator: RequestHandler<any, any, SubmitTacticsRequest> = async (req, res, next) => {
-    const errors: ValidationError[] = [];
+    const errors: ApiError[] = [];
     
     if (!req.body.matchId) {
         errors.push({ error: 'MISSING_PARAMETERS', message: 'matchId' });

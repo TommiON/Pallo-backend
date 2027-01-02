@@ -1,11 +1,11 @@
 import { RequestHandler } from "express";
-import { ValidationError } from "../ValidationError";
+import { ApiError } from "../ApiError";
 import { sendErrorResponse } from "../ApiResponse";
 import { CreateClubRequest, ClubByIdRequest } from "./ClubRequestResponseTypes";
 import { clubExistsForName } from "../../dataAccess/clubService";
 
 export const createClubRequestValidator: RequestHandler<any, any, CreateClubRequest> = async (req, res, next) => {
-    const errors: ValidationError[] = [];
+    const errors: ApiError[] = [];
 
     if (!req.body.name || !req.body.password || !req.body.passwordConfirmation) {
         errors.push({ error: 'MISSING_PARAMETERS', message: '' });
@@ -34,7 +34,7 @@ export const createClubRequestValidator: RequestHandler<any, any, CreateClubRequ
 }
 
 export const getClubByIdRequestValidator: RequestHandler<any, any, ClubByIdRequest> = (req, res, next) => {
-    const errors: ValidationError[] = [];
+    const errors: ApiError[] = [];
     
     if (!req.body.id) {
         errors.push({ error: 'MISSING_PARAMETERS', message: '' });

@@ -1,10 +1,10 @@
 import { RequestHandler } from "express";
-import { ValidationError } from "../ValidationError";
+import { ApiError } from "../ApiError";
 import { sendErrorResponse } from "../ApiResponse";
 import { MatchReportByIdRequest } from "./MatchRequestAndResponseTypes";
 
 export const getMatchReportByIdValidator: RequestHandler<MatchReportByIdRequest> = (req, res, next) => {
-    let errors: ValidationError[] = [];
+    let errors: ApiError[] = [];
 
     const id = Number.parseInt(req.params.id);
 

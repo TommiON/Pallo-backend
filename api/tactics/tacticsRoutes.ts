@@ -3,7 +3,6 @@ import { authValidator } from '../authValidator';
 import { submitTacticsRequestValidator } from './tacticsRequestValidator';
 import { ApiResponse, sendSuccessResponse, sendErrorResponse } from '../ApiResponse';
 import { submitTactics } from '../../controllers/submitTactics';
-import Tactics from '../../domainCore/Tactics';
 import { SubmitTacticsRequest, SubmitTacticsResponse } from './TacticsRequestResponseTypes';
 
 const baseUrl = '/api/tactics';
@@ -19,7 +18,9 @@ tacticsRouter.post(`${baseUrl}`,
     const clubId = res.locals.authenticatedUser.clubId;
     
     const result = await submitTactics(matchId, clubId, lineupPicks, formation, masterTactic);
+
     if (result.error) {
+        console.log(result.error);
         // DomainErrorin käsittely?
         res.status(400).json(sendErrorResponse([{ error: 'INTERNAL_SERVER_ERROR', message: '' }]));
     } else {

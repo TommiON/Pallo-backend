@@ -1,4 +1,4 @@
-export type ValidationError = {
+export type ApiError = {
     error: ValidationErrorCode;
     message?: string;
 }
@@ -34,4 +34,3 @@ type ValidationErrorCode =
     'FORMATION_INVALID'             |
     'MATCH_ALREADY_PLAYED'          |
     'MASTER_TACTIC_INVALID';
-    

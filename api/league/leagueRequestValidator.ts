@@ -1,10 +1,10 @@
 import { RequestHandler } from "express";
-import { ValidationError } from "../ValidationError";
+import { ApiError } from "../ApiError";
 import { sendErrorResponse } from "../ApiResponse";
 import { LeagueByQueryRequest } from "./LeagueRequestAndResponseTypes";
 
 export const getLeaguesBySeasonRequestValidator: RequestHandler<any, any, LeagueByQueryRequest> = (req, res, next) => {
-    const errors: ValidationError[] = [];
+    const errors: ApiError[] = [];
     
     if (req.body.season == null) {
             errors.push({ error: 'MISSING_PARAMETERS', message: '' });

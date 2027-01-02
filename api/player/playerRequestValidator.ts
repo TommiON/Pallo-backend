@@ -1,10 +1,10 @@
 import { RequestHandler } from "express";
-import { ValidationError } from "../ValidationError";
+import { ApiError } from "../ApiError";
 import { sendErrorResponse } from "../ApiResponse";
 import { PlayersByIdsRequest } from "./PlayerRequestResponseTypes";
 
 export const getPlayersByIdsRequestValidator: RequestHandler<any, any, PlayersByIdsRequest> = (req, res, next) => {
-    const errors: ValidationError[] = [];
+    const errors: ApiError[] = [];
 
     if (!req.body.ids) {
         errors.push({ error: 'MISSING_PARAMETERS', message: '' });

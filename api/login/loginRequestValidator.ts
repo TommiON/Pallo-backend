@@ -1,11 +1,11 @@
 import { RequestHandler } from "express";
-import { ValidationError } from "../ValidationError";
+import { ApiError } from "../ApiError";
 import { sendErrorResponse } from "../ApiResponse";
 import { LoginRequest } from "./LoginRequestResponseTypes";
 import { authenticateLogin } from "../../controllers/authenticateLogin";
 
 export const loginRequestValidator: RequestHandler<any, any, LoginRequest> = async (req, res, next) => {
-    const errors: ValidationError[] = [];
+    const errors: ApiError[] = [];
 
     if (!req.body.clubName || !req.body.password) {
         errors.push({ error: 'MISSING_PARAMETERS', message: '' });

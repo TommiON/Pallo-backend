@@ -2,12 +2,12 @@ import { RequestHandler } from "express";
 import jsonwebtoken from 'jsonwebtoken';
 
 import environment from '../environment';
-import { ValidationError } from "./ValidationError";
+import { ApiError } from "./ApiError";
 import { sendErrorResponse } from "./ApiResponse";
 import { AuthenticatedUser } from "../controllers/authenticateLogin";
 
 export const authValidator: RequestHandler<{}, any, any, any> = (req, res, next) => {
-    const errors: ValidationError[] = [];
+    const errors: ApiError[] = [];
     let authenticatedUser: AuthenticatedUser;
 
     const authenticationHeader = req.get('authorization');
