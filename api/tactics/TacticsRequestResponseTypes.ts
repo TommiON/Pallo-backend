@@ -1,4 +1,4 @@
-import { Formation, MasterTactic, Position } from "../../domainCore/Tactics";
+import Tactics, { Formation, MasterTactic, Position } from "../../domainCore/Tactics";
 
 /**
  * Tactics can be submitted piecemeal; the only required field is the matchId.
@@ -16,5 +16,5 @@ type PlayerSubmission = {
 }
 
 export type SubmitTacticsResponse = {
-    updatedTactics?: any; // Replace 'any' with the actual type of updated tactics if available
+    updatedTactics: Tactics;
 };

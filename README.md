@@ -107,6 +107,8 @@ Once the main loop stops, **MatchNature**s and **MatchEvent**s are persisted and
 ### Tactics
 - Home/away is a Match association, not a property of the Tactics domain object. Persistence retains the side and the unique `(matchId, side)` constraint.
 - `findTacticsForMatchId` returns `{ homeTactics, awayTactics }`, with `null` for a missing side.
+- `POST /api/tactics` uses the same `{ success: false, errors: [...] }` envelope for request validation (400) and domain errors (403, 404 or 409).
+- Unexpected submission failures are logged and returned as `INTERNAL_SERVER_ERROR` (500), without exposing exception details.
 - Formation (4-4-2 jne)
 - Lineup: Map<pelipaikka, pelaaja>
 - Individual instruction: Map<pelaaja, instruction>
