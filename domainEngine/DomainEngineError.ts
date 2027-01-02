@@ -16,7 +16,7 @@ export class DomainEngineError extends Error {
     static readonly TACTICS_LOCKED = domainEngineErrorCodes.TACTICS_LOCKED;
     static readonly PLAYER_UNAUTHORIZED = domainEngineErrorCodes.PLAYER_UNAUTHORIZED;
 
-    constructor(public readonly code: DomainEngineErrorCode, message: string = code) {
+    constructor(public readonly code: DomainEngineErrorCode, message: string = '') {
         super(message);
         this.name = 'DomainEngineError';
     }
