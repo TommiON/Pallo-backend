@@ -107,6 +107,8 @@ Once the main loop stops, **MatchNature**s and **MatchEvent**s are persisted and
 ### Tactics
 - Home/away is a Match association, not a property of the Tactics domain object. Persistence retains the side and the unique `(matchId, side)` constraint.
 - `findTacticsForMatchId` returns `{ homeTactics, awayTactics }`, with `null` for a missing side.
+- Saving tactics replaces their lineup slots transactionally while retaining the unique slot and player constraints.
+- PostgreSQL persistence tests are opt-in: set `TACTICS_TEST_DB_SOCKET` and, if needed, `TACTICS_TEST_DB_PORT`, `TACTICS_TEST_DB_USER` and `TACTICS_TEST_DB_NAME`. The user must be able to create and drop a test schema.
 - `POST /api/tactics` uses the same `{ success: false, errors: [...] }` envelope for request validation (400) and domain errors (403, 404 or 409).
 - Unexpected submission failures are logged and returned as `INTERNAL_SERVER_ERROR` (500), without exposing exception details.
 - Formation (4-4-2 jne)

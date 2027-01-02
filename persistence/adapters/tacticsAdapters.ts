@@ -5,14 +5,38 @@ import Tactics from "../../domainCore/Tactics";
 import { MatchSide } from "../../domainCore/Match";
 import { MatchTactics, TacticsStorePort, TacticsTransactionPort } from "../../dataAccess/ports/tacticsPorts";
 import { TacticsEntity, TacticsEntityData } from "../entities/TacticsEntity";
+import { TacticsLineupSlotEntity } from "../entities/TacticsLineupSlotEntity";
 import { fromTacticsEntity, toTacticsEntityData } from "../mappers/tacticsMapper";
 import { tacticsRepository } from "../repositories/repositories";
 
 const createTacticsStoreFromRepository = (repository: Repository<TacticsEntityData>): TacticsStorePort => ({
     saveForMatch: async (matchId: number, side: MatchSide, tactics: Tactics): Promise<Tactics> => {
-        const entityData = { ...toTacticsEntityData(tactics, side), matchId };
-        const savedEntity = await repository.save(entityData);
-        return fromTacticsEntity(savedEntity);
+        return repository.manager.transaction(async (manager) => {
+            const tacticsRepository = manager.getRepository(TacticsEntity);
+            const slotRepository = manager.getRepository(TacticsLineupSlotEntity);
+            const { lineupSlots, ...entityData } = toTacticsEntityData(tactics, side);
+
+            if (tactics.id !== undefined) {
+                const existing = await tacticsRepository.findOne({
+                    where: { id: tactics.id, matchId, side },
+                    lock: { mode: "pessimistic_write" },
+                });
+                if (!existing) {
+                    throw new Error(`Tactics ${tactics.id} not found for match ${matchId} on side ${side}.`);
+                }
+            }
+
+            const savedEntity = await tacticsRepository.save({ ...entityData, matchId });
+            if (savedEntity.id === undefined || !lineupSlots) {
+                throw new Error("Cannot save tactics without an id and lineup slots.");
+            }
+            const tacticsId = savedEntity.id;
+            await slotRepository.delete({ tacticsId });
+            const savedSlots = lineupSlots.map(slot => ({ ...slot, tacticsId }));
+            await slotRepository.insert(savedSlots);
+
+            return fromTacticsEntity({ ...savedEntity, lineupSlots: savedSlots });
+        });
     },
 
     findById: async (id: number): Promise<Tactics | null> => {

@@ -1,5 +1,6 @@
 import { EntitySchema } from "typeorm";
 import { sharedEntityBaseColumns } from "./sharedEntityBase";
+import type { TacticsLineupSlotEntityData } from "./TacticsLineupSlotEntity";
 
 export interface TacticsEntityData {
     id?: number;
@@ -11,7 +12,7 @@ export interface TacticsEntityData {
     locked?: boolean;
     adequate?: boolean;
     complete?: boolean;
-    lineupSlots?: any;
+    lineupSlots?: TacticsLineupSlotEntityData[];
 }
 
 export const TacticsEntity = new EntitySchema<TacticsEntityData>({

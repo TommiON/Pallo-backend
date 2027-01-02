@@ -27,7 +27,7 @@ export const fromTacticsEntity = (entity: TacticsEntityData): Tactics => {
         locked: entity.locked ?? false,
         adequate: entity.adequate ?? false,
         complete: entity.complete ?? false,
-        lineup: mapLineupSlotsFromEntity(entity.lineupSlots as TacticsLineupSlotEntityData[] | undefined),
+        lineup: mapLineupSlotsFromEntity(entity.lineupSlots),
     });
 };
 
