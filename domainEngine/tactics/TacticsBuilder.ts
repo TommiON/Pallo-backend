@@ -40,7 +40,7 @@ export const configureTactics = async (matchId: number,  clubId: number, lineupP
 
     if (formation) {
         // mietittävä vielä kuinka mahdollinen olemassaoleva lineup; Tacticsissa taisi olla jotain rakennettuna jo tähän liittyen
-        newTactics.formation = formation;
+        newTactics.setFormation(formation);
     }
 
     if (masterTactic) {
