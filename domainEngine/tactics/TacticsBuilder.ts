@@ -19,7 +19,6 @@ export const configureTactics = async (matchId: number,  clubId: number, lineupP
     formation?: Formation,masterTactic?: MasterTactic): Promise<Tactics> => {
     
     const match = await findMatchById(matchId);
-
     await validateMatchStatusAndAuthorization(match, clubId);
     
     if (lineupPicks) {
